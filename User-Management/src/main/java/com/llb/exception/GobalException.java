@@ -9,7 +9,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GobalException {
 	
-	
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<String> handleUserNotFound(ResourceNotFoundException ex) {
+	    return ResponseEntity.status(HttpStatus.NOT_FOUND)
+	    		.body("Message: "+ex.getMessage());
+	}
 	
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<String> handleAll(Exception ex) {
